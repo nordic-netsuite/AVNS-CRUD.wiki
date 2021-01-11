@@ -1,9 +1,9 @@
 # Parameters for POST call:
-https://YOUR-INSTANCE-ID.netsuite.com/app/site/hosting/restlet.nl?script=X&deploy=Y
-where 
-YOUR-INSTANCE-ID = can be seen in the adressbar when logged into your envionment
-script X= AVNSCRUD script id in Netsuite
-deploy Y= deployment id in Netsuite 
+https://YOUR-INSTANCE-ID.netsuite.com/app/site/hosting/restlet.nl?script=X&deploy=Y<br>
+where<br> 
+YOUR-INSTANCE-ID = can be seen in the adressbar when logged into your envionment<br>
+script X= AVNSCRUD script id in Netsuite<br>
+deploy Y= deployment id in Netsuite<br>
 The http url can be found in Netsuite under deployment of AVNSCRUD.
 
 ***
@@ -44,8 +44,7 @@ Following parameters must be provided in Header:
 | Property       | Comment |
 |--------------   |---------|
 |status | One of:<br>“OK”: successful<br>“ERROR”: failure, the restlet call has failed to perform action|
-| details|[]: if status “OK” otherwise<br>[{“code”: “error code”,<br>
-  “detail”: “description of error”}]|
+| details|[]: if status “OK” otherwise<br>[{“code”: “error code”,“detail”: “description of error”}]|
 |id|Internal id of record created, read, updated or deleted|
 |externalid|Extenal id of record created, read, updated or deleted|
 |record|A JSON structure with the record created, read, updated or deleted|
@@ -98,7 +97,7 @@ The sales order with externalid “abcdef-x101” will be returned by the restle
 	]
 }
 ```
-A sales order will be created and the internal id will be returned.
+A sales order will be created and the internal id will be returned.<br>
 Note that field custobody_status is a List/Record field of type customrecord_status and it will be populated with the status with an externalid of “a1”.
 
 
@@ -125,7 +124,7 @@ Note that field custobody_status is a List/Record field of type customrecord_sta
 	]
 }
 ```
-A sales order will be created and the internal id will be returned.
+A sales order will be created and the internal id will be returned.<br>
 Note that field custobody_status is a List/Record field of type customrecord_status and it will be populated with the status having name = “Closed”.
 
 ## Example 3: update a sales order in Netsuite with two item rows
@@ -151,10 +150,10 @@ Note that field custobody_status is a List/Record field of type customrecord_sta
 	]	
 }
 ```
-Sales order with id = 12345 will be updated as follows:
-memo field in header will get value “Test Memo”.
-Quantity in line 1 will be updated to 10.
-Quantity in line 2 will be updated to 20
+Sales order with id = 12345 will be updated as follows:<br>
+memo field in header will get value “Test Memo”.<br>
+Quantity in line 1 will be updated to 10.<br>
+Quantity in line 2 will be updated to 20<br>
 The complete sales order will be returned in the answer as a JSON structure.
 
 
