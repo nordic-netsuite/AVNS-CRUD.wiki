@@ -1,4 +1,4 @@
-## Parameters for POST call:
+# Parameters for POST call:
 https://YOUR-INSTANCE-ID.netsuite.com/app/site/hosting/restlet.nl?script=X&deploy=Y
 where 
 YOUR-INSTANCE-ID = can be seen in the adressbar when logged into your envionment
@@ -8,7 +8,7 @@ The http url can be found in Netsuite under deployment of AVNSCRUD.
 
 ***
 
-## Parameters for Header
+# Parameters for Header
 Following parameters must be provided in Header:
 
 | Parameter       | Comment |
@@ -26,7 +26,7 @@ Following parameters must be provided in Header:
 ***
 
 	
-## Parameters for body	
+# Parameters for body	
 | Parameter       | Comment |
 |--------------   |---------|
 | action | _Mandatory_<br>One of:<br>1. create: a record will be created in netsuite<br>2. read: a record will be returned from netsuite.<br>3. update: a record will be updated in netsuite<br>4. delete: a record will be deleted in netsuite<br>5.upsert: a record will be updated (if it exists) or created in netsuite |
@@ -40,8 +40,9 @@ Following parameters must be provided in Header:
 
 
 ***
-## Restlet Answer
+# Restlet Answer
 | Property       | Comment |
+|--------------   |---------|
 |status | One of:<br>“OK”: successful<br>“ERROR”: failure, the restlet call has failed to perform action|
 | details|[]: if status “OK” otherwise<br>[{“code”: “error code”,<br>
   “detail”: “description of error”}]|
@@ -50,6 +51,111 @@ Following parameters must be provided in Header:
 |record|A JSON structure with the record created, read, updated or deleted|
 
 
+***
+# Example Body
+## Example 1: a simple call to read a record in Netsuite
+```
+{
+	"action”: “read”,
+	“recordtype": "salesorder",
+	"returntype": "record",
+	"id": “1234”
+}
+```
+The sales order with id 1234 is returned by the restlet as a JSON structure
+
+## Example 2: a simple call to read a record in Netsuite using external id as key
+```
+{
+	"action”: “read”,
+	“recordtype": "salesorder",
+	"returntype": "record",
+	"externalid": “abcdef-x101”
+}
+```
+The sales order with externalid “abcdef-x101” will be returned by the restlet as a JSON structure
+
+## Example 2.1: create a sales order in Netsuite with two item rows (and externalid reference)
+```
+{
+	"action”: “create”,
+	“recordtype": "salesorder",
+	"returntype": "id",
+	"fields":[
+	{"name":"entity",value:"Testkund AB",text:true},
+	{"name":"custbody_status",src:”customrecord_status”,externalid:”a1”}
+	],
+	“sublists":[
+		{id:"item",
+		rows:[
+		{fields:[{"name":"item",value:45,text:false},
+			{"name":"quantity",value:"2",text:false},
+			]},
+		{fields:[{"name":"item",value:"Accessories:Cable",text:true},
+			{"name":"quantity",value:"10"},
+			]},
+		]}
+	]
+}
+```
+A sales order will be created and the internal id will be returned.
+Note that field custobody_status is a List/Record field of type customrecord_status and it will be populated with the status with an externalid of “a1”.
+
+
+## Example 2.2: create a sales order in Netsuite with two item rows (and name reference)
+```
+{
+	"action”: “create”,
+	“recordtype": "salesorder",
+	"returntype": "id",
+	"fields":[
+	{"name":"entity",value:"Testkund AB",text:true},
+	{"name":"custbody_status",src:”customrecord_status”,namesrc:”Closed”}
+	],
+	“sublists":[
+		{id:"item",
+		rows:[
+		{fields:[{"name":"item",value:45,text:false},
+			{"name":"quantity",value:"2",text:false},
+			]},
+		{fields:[{"name":"item",value:"Accessories:Cable",text:true},
+			{"name":"quantity",value:"10"},
+			]},
+		]}
+	]
+}
+```
+A sales order will be created and the internal id will be returned.
+Note that field custobody_status is a List/Record field of type customrecord_status and it will be populated with the status having name = “Closed”.
+
+## Example 3: update a sales order in Netsuite with two item rows
+```
+{
+	"action”: “update”,
+	“recordtype": "salesorder",
+	"returntype": "record",
+	"id": "12345",
+	"fields":[
+		{"name":"memo",value:"Test Memo",text:true}
+	],
+	“sublists":[
+		{id:"item",
+		rows:[
+		{key:”line”,
+                keyvalue:”1”,
+                fields:[{"name":"quantity",value:"10"}]},
+		{key:”line”,
+                keyvalue:”2”,
+                fields:[{"name":"quantity",value:"20”}]},
+		]}
+	]	
+}
+```
+Sales order with id = 12345 will be updated as follows:
+memo field in header will get value “Test Memo”.
+Quantity in line 1 will be updated to 10.
+Quantity in line 2 will be updated to 20
+The complete sales order will be returned in the answer as a JSON structure.
 
 
 
