@@ -6,9 +6,7 @@ script X= AVNSCRUD script id in Netsuite
 deploy Y= deployment id in Netsuite 
 The http url can be found in Netsuite under deployment of AVNSCRUD.
 
-
 ***
-
 
 ## Parameters for Header
 Following parameters must be provided in Header:
@@ -24,6 +22,9 @@ Following parameters must be provided in Header:
 | Content/Type | application/json |	
 | Host | Depends on netsuite server (see your instance adress) |
 	
+
+***
+
 	
 ## Parameters for body	
 | Parameter       | Comment |
@@ -37,6 +38,16 @@ Following parameters must be provided in Header:
 | fields | Mandatory for “create”, “update” and “upsert”<br>fields:[{name:"field internal id",value:"field value",text:true/false},{...} ]<br>text parameter may be omitted (default is false)<br>text=true (value is a text) – text=false (value is numeric)<br><br>Fields of type List/Record may be referred to **by externalid** as follows:<br>fields:[{name:"field internal id",src:”record internal id”, externalid:”externalid of referred record"},{...} ]<br><br>Fields of type List/Record may be referred to **by name** as follows:<br>fields:[{name:"field internal id",src:”record internal id”, namesrc:”name of referred record"},{...} ] |
 | sublists | Optional parameter for “create” and “update”<br>JSON structure with sublist items<br>**sublists parameter in a “create” call:**<br>sublists:[id:"sublist internal id", rows:[{fields:[{name:"field internal id",value:"field value", text:true/false},{...}], {...}]]<br><br>Fields of type List/Record may be referred to **by external id** as follows:<br>sublists:[id:"sublist internal id", rows:[{fields:[{name:"field internal id",src:"record internal id",externalid:”externalid of referred record},{...}], {...}]]<br>Fields of type List/Record may be referred to **by name** as follows:<br>sublists:[id:"sublist internal id", rows:[{fields:[{name:"field internal id",src:"record internal id",namesrc:”name of referred record},{...}], {...}]]<br><br>**Sublists parameter in an “update” call:**<br>sublists:[id:"sublist internal id", rows:[{key: “field internal id”, keyvalue: “value of key”, fields:[{name:"field internal id",value:"field value",text:true/false},{...}], {...}]]<br>key: a field with unique values in sublist, used to identify which row to update<br>keyvalue: value of field in key<br><br>Fields of type List/Record may be referred to **by external id** as follows:<br>sublists:[id:"sublist internal id", rows:[{key: “field internal id”, keyvalue: “value of key”, fields:[{name:"field internal id",src:"record internal id",externalid:”externalid of referred record”},{...}], {...}]]<br><br>Fields of type List/Record may be referred to **by name** as follows:<br>sublists:[id:"sublist internal id", rows:[{key: “field internal id”, keyvalue: “value of key”, fields:[{name:"field internal id",src:"record internal id",namesrc:”name of referred record”},{...}], {...}]]|
 
+
+***
+## Restlet Answer
+| Property       | Comment |
+|status | One of:<br>“OK”: successful<br>“ERROR”: failure, the restlet call has failed to perform action|
+| details|[]: if status “OK” otherwise<br>[{“code”: “error code”,<br>
+  “detail”: “description of error”}]|
+|id|Internal id of record created, read, updated or deleted|
+|externalid|Extenal id of record created, read, updated or deleted|
+|record|A JSON structure with the record created, read, updated or deleted|
 
 
 
